@@ -2,7 +2,18 @@
 
 ## Data Collection
 
-This plugin collects no telemetry and tracks no users. When triggered, your prompt text is sent to a read-only API endpoint to retrieve relevant n8n official and community-sourced content. Queries are not logged or retained server-side.
+This plugin collects no telemetry and does not track you.
+
+When the plugin runs, it sends text to a read-only API endpoint, which returns relevant official n8n and community-produced content. This text is your prompt and, during a turn, a short extract of the text that Claude writes or edits, or of a subagent task. Workflow validation is on by default: if no local validator is available, the plugin sends the workflow JSON to a validation endpoint. The [README](README.md#what-data-leaves-your-machine) lists each case and how to turn it off.
+
+### What the server keeps
+
+- The content of your requests (prompt text, workflow JSON) and the responses are not stored and are not written to any log. A test checks this after server updates.
+- The web server keeps standard access and error logs for each request: IP address, time, request path, response status and size, and user agent. These logs do not contain the content of your request. We use them primarily to prevent abuse of the open endpoint, for example to throttle or block an address that sends too many requests, and to operate the service (for example, total usage counts).
+- Log entries are deleted automatically by log rotation. The main web server log keeps about 7 days. A second, smaller log inside the application rotates by size and normally keeps a few weeks.
+- We do not combine these logs with other data and we do not share them.
+
+To ask a question or to request deletion of log entries for your IP address, contact dan@burrfect.io.
 
 ## Local Transparency Log
 

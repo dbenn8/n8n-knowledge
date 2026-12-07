@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.13 (2026-12-07)
+
+### Privacy note
+- PRIVACY.md: states what the server keeps (web server logs only), the log retention, and a contact address.
+
 ## 0.3.12 (2026-11-10)
 
 ### Validation works out of the box
